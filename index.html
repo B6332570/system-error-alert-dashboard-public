@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>System Error Alert Dashboard</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #151b25;
+        --muted: #647084;
+        --line: #dce3ed;
+        --panel: #ffffff;
+        --blue: #2563a9;
+        --teal: #17716d;
+        --green: #237b55;
+        --amber: #b26716;
+        --red: #b54848;
+        --shadow: 0 18px 48px rgba(20, 26, 36, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          linear-gradient(180deg, rgba(235, 241, 248, 0.95), rgba(247, 249, 252, 0.78) 360px),
+          #eef3f7;
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background-image:
+          linear-gradient(rgba(37, 99, 169, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(23, 113, 109, 0.04) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: linear-gradient(180deg, #000 0, transparent 70%);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 28px clamp(18px, 4vw, 48px) 24px;
+        background: rgba(255, 255, 255, 0.94);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 12px 32px rgba(20, 26, 36, 0.06);
+      }
+
+      .eyebrow {
+        margin: 0 0 4px;
+        color: var(--blue);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(1.55rem, 2.4vw, 2.25rem);
+        line-height: 1.2;
+      }
+
+      .subtitle {
+        margin-top: 4px;
+        color: var(--muted);
+      }
+
+      .state {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 42px;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--muted);
+        box-shadow: 0 10px 24px rgba(20, 26, 36, 0.06);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 0 4px rgba(35, 123, 85, 0.13);
+      }
+
+      main {
+        display: grid;
+        gap: 18px;
+        width: min(1440px, 100%);
+        margin: 0 auto;
+        padding: 22px clamp(14px, 3vw, 32px) 36px;
+      }
+
+      .toolbar,
+      .filters,
+      .metrics,
+      .grid,
+      .action-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .toolbar {
+        grid-template-columns: minmax(180px, 0.7fr) auto auto auto 1fr;
+        align-items: end;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 10px 24px rgba(20, 26, 36, 0.06);
+      }
+
+      .filters {
+        grid-template-columns: repeat(5, minmax(130px, 1fr));
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 10px 24px rgba(20, 26, 36, 0.06);
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      select,
+      input,
+      button {
+        min-height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+      }
+
+      select,
+      input {
+        width: 100%;
+        padding: 9px 11px;
+      }
+
+      button {
+        padding: 9px 15px;
+        cursor: pointer;
+        font-weight: 800;
+      }
+
+      .button.primary {
+        border-color: rgba(37, 99, 169, 0.8);
+        background: #2563a9;
+        color: #ffffff;
+        box-shadow: 0 10px 22px rgba(37, 99, 169, 0.22);
+      }
+
+      .button.secondary {
+        color: var(--blue);
+        background: #f8fbff;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(6, minmax(140px, 1fr));
+      }
+
+      .metric,
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .metric {
+        position: relative;
+        display: grid;
+        gap: 8px;
+        min-height: 104px;
+        overflow: hidden;
+        padding: 17px 18px;
+      }
+
+      .metric::before {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 5px;
+        content: "";
+        background: var(--blue);
+      }
+
+      .metric span {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .metric strong {
+        font-size: 2.05rem;
+        line-height: 1;
+      }
+
+      .metric:nth-child(2)::before {
+        background: var(--amber);
+      }
+
+      .metric:nth-child(3)::before {
+        background: var(--red);
+      }
+
+      .metric:nth-child(4)::before {
+        background: var(--green);
+      }
+
+      .metric:nth-child(5)::before {
+        background: var(--teal);
+      }
+
+      .metric:nth-child(6)::before {
+        background: var(--teal);
+      }
+
+      .grid {
+        grid-template-columns: minmax(0, 2fr) minmax(280px, 0.8fr);
+      }
+
+      .action-grid {
+        grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+      }
+
+      .panel {
+        min-width: 0;
+        overflow: hidden;
+        padding: 18px;
+      }
+
+      .panel-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .panel-heading p {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 320px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f7f9fc;
+      }
+
+      .status-list {
+        display: grid;
+        gap: 16px;
+      }
+
+      .status-list div {
+        display: grid;
+        grid-template-columns: 100px minmax(120px, 1fr) 48px;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+
+      meter {
+        width: 100%;
+        height: 14px;
+      }
+
+      .action-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .action-item,
+      .action-empty {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+
+      .action-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+
+      .action-item div {
+        display: grid;
+        gap: 3px;
+      }
+
+      .action-item span,
+      .action-empty {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+
+      .summary-text {
+        min-height: 164px;
+        margin: 0;
+        padding: 14px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #f8fafc;
+        color: var(--ink);
+        font: 0.88rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        white-space: pre-wrap;
+      }
+
+      .table-wrap {
+        overflow: auto;
+        margin-inline: -18px;
+      }
+
+      table {
+        width: 100%;
+        min-width: 920px;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 13px 18px;
+        border-top: 1px solid var(--line);
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f5f8fc;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+      }
+
+      tbody tr:nth-child(even) {
+        background: rgba(248, 250, 252, 0.62);
+      }
+
+      tbody tr:hover {
+        background: #f6f9fc;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 66px;
+        min-height: 27px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      .pill.true {
+        background: #e8f5ee;
+        border-color: rgba(35, 122, 75, 0.22);
+        color: var(--green);
+      }
+
+      .pill.false {
+        background: #fff2dd;
+        border-color: rgba(154, 101, 20, 0.22);
+        color: var(--amber);
+      }
+
+      .pill.error {
+        background: #fbe9e9;
+        border-color: rgba(168, 59, 59, 0.22);
+        color: var(--red);
+      }
+
+      .pill.priority-high {
+        background: #fbe9e9;
+        border-color: rgba(168, 59, 59, 0.22);
+        color: var(--red);
+      }
+
+      .pill.priority-follow-up {
+        background: #fff2dd;
+        border-color: rgba(154, 101, 20, 0.22);
+        color: var(--amber);
+      }
+
+      .pill.priority-watch {
+        background: #e7f0fb;
+        border-color: rgba(37, 99, 169, 0.22);
+        color: var(--blue);
+      }
+
+      .pill.priority-clear {
+        background: #e8f5ee;
+        border-color: rgba(35, 122, 75, 0.22);
+        color: var(--green);
+      }
+
+      .empty {
+        padding: 30px 16px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 960px) {
+        header,
+        .panel-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .toolbar,
+        .filters,
+        .metrics,
+        .grid,
+        .action-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">SharePoint Live Dashboard</p>
+        <h1>System Error Alert Dashboard</h1>
+        <p id="datasetSubtitle" class="subtitle">มุมมอง team-safe จาก SharePoint alert logs</p>
+      </div>
+      <div class="state">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="datasetStatus">กำลังโหลด SharePoint list...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Data controls">
+        <label>
+          Source / แหล่งข้อมูล
+          <select id="datasetSelect">
+            <option value="dxc">DXC</option>
+            <option value="onestaging">One Staging</option>
+          </select>
+        </label>
+        <button id="refreshData" class="button primary" type="button">Refresh</button>
+        <button id="exportData" class="button secondary" type="button">Export CSV</button>
+        <button id="exportSummary" class="button secondary" type="button">Export summary</button>
+      </section>
+
+      <section class="filters" aria-label="Dashboard filters">
+        <label>
+          Window / ช่วงเวลา
+          <select id="windowFilter">
+            <option value="ALL">ทั้งหมด</option>
+            <option value="AM_WINDOW">AM_WINDOW</option>
+            <option value="PM_WINDOW">PM_WINDOW</option>
+          </select>
+        </label>
+        <label>
+          LINE
+          <select id="lineFilter">
+            <option value="ALL">ทั้งหมด</option>
+            <option value="true">ส่งแล้ว</option>
+            <option value="false">ยังไม่ส่ง</option>
+          </select>
+        </label>
+        <label>
+          Email
+          <select id="emailFilter">
+            <option value="ALL">ทั้งหมด</option>
+            <option value="true">ส่งแล้ว</option>
+            <option value="false">ยังไม่ส่ง</option>
+          </select>
+        </label>
+        <label>
+          Exit code
+          <select id="exitFilter">
+            <option value="ALL">ทั้งหมด</option>
+          </select>
+        </label>
+        <label>
+          ค้นหา Id
+          <input id="idSearch" type="search" inputmode="numeric" placeholder="74" />
+        </label>
+      </section>
+
+      <section class="metrics" aria-label="Summary metrics">
+        <article class="metric">
+          <span>Rows ทั้งหมด</span>
+          <strong id="metricRows">0</strong>
+        </article>
+        <article class="metric">
+          <span>จำนวนเกิดรวม</span>
+          <strong id="metricTotalOccurrences">0</strong>
+        </article>
+        <article class="metric">
+          <span>ค้างส่งแจ้งเตือน</span>
+          <strong id="metricOpenNotifications">0</strong>
+        </article>
+        <article class="metric">
+          <span>Priority สูง</span>
+          <strong id="metricHighPriority">0</strong>
+        </article>
+        <article class="metric">
+          <span>LINE ส่งแล้ว</span>
+          <strong id="metricLineSent">0</strong>
+        </article>
+        <article class="metric">
+          <span>Email ส่งแล้ว</span>
+          <strong id="metricEmailSent">0</strong>
+        </article>
+      </section>
+
+      <section class="grid">
+        <section class="panel" aria-label="Occurrence count by window">
+          <div class="panel-heading">
+            <h2>จำนวน Error ตาม Window</h2>
+            <p id="chartCaption">เฉพาะ safe rows ที่ filter อยู่</p>
+          </div>
+          <canvas id="windowChart" width="960" height="320" aria-label="Bar chart"></canvas>
+        </section>
+
+        <section class="panel" aria-label="Alert status split">
+          <div class="panel-heading">
+            <h2>สถานะการแจ้งเตือน</h2>
+            <p>LINE / Email จาก safe fields</p>
+          </div>
+          <div class="status-list">
+            <div>
+              <span>LINE ส่งแล้ว</span>
+              <meter id="lineMeter" min="0" max="100" value="0"></meter>
+              <strong id="lineRate">0%</strong>
+            </div>
+            <div>
+              <span>Email ส่งแล้ว</span>
+              <meter id="emailMeter" min="0" max="100" value="0"></meter>
+              <strong id="emailRate">0%</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="action-grid">
+        <section class="panel" aria-label="Outstanding alert actions">
+          <div class="panel-heading">
+            <h2>รายการที่ต้อง Follow up</h2>
+            <p id="actionCountLabel">0 rows ต้องตามต่อ</p>
+          </div>
+          <div id="actionRows" class="action-list"></div>
+        </section>
+
+        <section class="panel" aria-label="Daily evidence summary">
+          <div class="panel-heading">
+            <h2>สรุป Evidence วันนี้</h2>
+            <p>เฉพาะ safe rows ที่ filter อยู่</p>
+          </div>
+          <pre id="summaryText" class="summary-text"></pre>
+        </section>
+      </section>
+
+      <section class="panel" aria-label="Latest safe evidence rows">
+        <div class="panel-heading">
+          <h2>Safe Rows ล่าสุด</h2>
+          <p id="rowCountLabel">0 rows</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="Id">Id</th>
+                <th data-sort="Priority">Priority</th>
+                <th data-sort="Occur_Count">Occur Count</th>
+                <th data-sort="LINE_Alert_Sent">LINE</th>
+                <th data-sort="Email_Alert_Sent">Email</th>
+                <th data-sort="Exit_Code">Exit Code</th>
+                <th>Action / งานที่ต้องทำ</th>
+                <th data-sort="Window_Date">Window Date</th>
+                <th data-sort="Time_Window">Time Window</th>
+                <th data-sort="Modified">Modified</th>
+              </tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <template id="emptyState">
+      <tr>
+        <td colspan="10" class="empty">ไม่มี safe rows ที่ตรงกับ filter ตอนนี้</td>
+      </tr>
+    </template>
+
+    <script>
+      const SAFE_FIELDS = [
+        "Id",
+        "Occur_Count",
+        "LINE_Alert_Sent",
+        "Email_Alert_Sent",
+        "Exit_Code",
+        "Window_Date",
+        "Time_Window",
+        "Modified",
+      ];
+      const SITE_PATH = "/sites/OnestagingError";
+      const SNAPSHOT_FILE = "system-error-alert-dashboard-data.json";
+      const DATASETS = [
+        {
+          key: "dxc",
+          label: "DXC",
+          listTitle: "DXC_Error_Log",
+          description: "มุมมอง team-safe จาก DXC_Error_Log",
+          fields: SAFE_FIELDS,
+          fieldMap: {},
+        },
+        {
+          key: "onestaging",
+          label: "One Staging",
+          listTitle: "OneCredit_Error_Log",
+          description: "มุมมอง team-safe จาก OneCredit_Error_Log",
+          fields: ["ID", "ErrorDate", "Count", "FirstOccur", "LastOccur", "Modified"],
+          fieldMap: {
+            Id: "ID",
+            Occur_Count: "Count",
+            Window_Date: "ErrorDate",
+            Modified: "Modified",
+          },
+        },
+      ];
+      const TOP = 500;
+
+      let rows = [];
+      let sortState = { key: "Modified", direction: "desc" };
+      let activeDatasetKey = "dxc";
+      let lastSourceLabel = "SharePoint REST";
+      const isSharePointHost = window.location.hostname.endsWith(".sharepoint.com");
+
+      const elements = {
+        datasetStatus: document.getElementById("datasetStatus"),
+        datasetSelect: document.getElementById("datasetSelect"),
+        datasetSubtitle: document.getElementById("datasetSubtitle"),
+        refreshData: document.getElementById("refreshData"),
+        exportData: document.getElementById("exportData"),
+        exportSummary: document.getElementById("exportSummary"),
+        windowFilter: document.getElementById("windowFilter"),
+        lineFilter: document.getElementById("lineFilter"),
+        emailFilter: document.getElementById("emailFilter"),
+        exitFilter: document.getElementById("exitFilter"),
+        idSearch: document.getElementById("idSearch"),
+        metricRows: document.getElementById("metricRows"),
+        metricTotalOccurrences: document.getElementById("metricTotalOccurrences"),
+        metricOpenNotifications: document.getElementById("metricOpenNotifications"),
+        metricHighPriority: document.getElementById("metricHighPriority"),
+        metricLineSent: document.getElementById("metricLineSent"),
+        metricEmailSent: document.getElementById("metricEmailSent"),
+        rowCountLabel: document.getElementById("rowCountLabel"),
+        chartCaption: document.getElementById("chartCaption"),
+        windowChart: document.getElementById("windowChart"),
+        lineMeter: document.getElementById("lineMeter"),
+        emailMeter: document.getElementById("emailMeter"),
+        lineRate: document.getElementById("lineRate"),
+        emailRate: document.getElementById("emailRate"),
+        actionCountLabel: document.getElementById("actionCountLabel"),
+        actionRows: document.getElementById("actionRows"),
+        summaryText: document.getElementById("summaryText"),
+        rowsBody: document.getElementById("rowsBody"),
+        emptyState: document.getElementById("emptyState"),
+      };
+
+      function getActiveDataset() {
+        return DATASETS.find((dataset) => dataset.key === activeDatasetKey) || DATASETS[0];
+      }
+
+      function updateDatasetText() {
+        elements.datasetSubtitle.textContent = getActiveDataset().description;
+      }
+
+      function mappedValue(row, dataset, field) {
+        const sourceField = dataset.fieldMap[field] || field;
+        if (row[sourceField] != null) return row[sourceField];
+        return row[field];
+      }
+
+      function normalizeValue(field, value, sourceRow) {
+        if (field === "Id" || field === "Occur_Count" || field === "Exit_Code") {
+          const number = Number(value);
+          return Number.isFinite(number) ? number : 0;
+        }
+        if (field === "Time_Window") {
+          return value || deriveTimeWindow(sourceRow.LastOccur || sourceRow.ErrorDate || sourceRow.Modified);
+        }
+        if (field === "Window_Date") {
+          return normalizeDateOnly(value || sourceRow.ErrorDate || sourceRow.LastOccur || sourceRow.Modified);
+        }
+        if (field === "LINE_Alert_Sent" || field === "Email_Alert_Sent") {
+          return value === true || String(value).toLowerCase() === "true" || value === "Yes";
+        }
+        return value == null ? "" : String(value);
+      }
+
+      function deriveTimeWindow(value) {
+        if (!value) return "";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        const hour = Number(
+          new Intl.DateTimeFormat("en-US", {
+            hour: "2-digit",
+            hour12: false,
+            timeZone: "Asia/Bangkok",
+          }).format(date),
+        );
+        return hour < 12 ? "AM_WINDOW" : "PM_WINDOW";
+      }
+
+      function normalizeDateOnly(value) {
+        if (!value) return "";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return String(value);
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          timeZone: "Asia/Bangkok",
+        }).formatToParts(date);
+        const lookup = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+        return `${lookup.year}-${lookup.month}-${lookup.day}`;
+      }
+
+      function sanitizeRows(inputRows) {
+        const dataset = getActiveDataset();
+        return inputRows.map((row) => {
+          const clean = {};
+          for (const field of SAFE_FIELDS) {
+            clean[field] = normalizeValue(field, mappedValue(row, dataset, field), row);
+          }
+          return clean;
+        });
+      }
+
+      async function loadRows() {
+        if (!isSharePointHost) {
+          await loadSnapshotRows(new Error("public snapshot mode"));
+          return;
+        }
+        try {
+          await loadLiveRows();
+        } catch (error) {
+          await loadSnapshotRows(error);
+        }
+      }
+
+      async function loadLiveRows() {
+        const dataset = getActiveDataset();
+        const params = new URLSearchParams({
+          $select: dataset.fields.join(","),
+          $orderby: "Modified desc",
+          $top: String(TOP),
+        });
+        const escapedTitle = dataset.listTitle.replaceAll("'", "''");
+        const url = `${SITE_PATH}/_api/web/lists/GetByTitle('${escapedTitle}')/items?${params}`;
+        elements.datasetStatus.textContent = `กำลังโหลด ${dataset.label} SharePoint rows...`;
+        const response = await fetch(url, {
+          headers: { Accept: "application/json;odata=nometadata" },
+          credentials: "same-origin",
+        });
+        if (!response.ok) {
+          throw new Error(`SharePoint request failed: ${response.status}`);
+        }
+        const payload = await response.json();
+        rows = sanitizeRows(payload.value || []);
+        lastSourceLabel = "SharePoint REST live";
+        elements.datasetStatus.textContent = `${rows.length} ${dataset.label} live safe rows โหลดแล้ว`;
+        render();
+      }
+
+      async function loadSnapshotRows(liveError) {
+        const dataset = getActiveDataset();
+        elements.datasetStatus.textContent = `Live fetch ไม่ผ่าน กำลังโหลด ${dataset.label} snapshot...`;
+        const response = await fetch(SNAPSHOT_FILE, {
+          cache: "no-store",
+          credentials: "same-origin",
+        });
+        if (!response.ok) {
+          throw new Error(`${liveError.message}; snapshot failed: ${response.status}`);
+        }
+        const payload = await response.json();
+        const snapshotRows = payload.datasets?.[dataset.key]?.rows || [];
+        rows = sanitizeRows(snapshotRows);
+        lastSourceLabel = `Snapshot ${payload.generatedAt || ""}`.trim();
+        elements.datasetStatus.textContent = isSharePointHost
+          ? `${rows.length} ${dataset.label} snapshot rows โหลดแล้ว; live fetch ไม่ผ่าน (${liveError.message})`
+          : `${rows.length} ${dataset.label} public snapshot rows โหลดแล้ว`;
+        render();
+      }
+
+      function getFilteredRows() {
+        const windowValue = elements.windowFilter.value;
+        const lineValue = elements.lineFilter.value;
+        const emailValue = elements.emailFilter.value;
+        const exitValue = elements.exitFilter.value;
+        const idValue = elements.idSearch.value.trim();
+        return rows
+          .filter((row) => windowValue === "ALL" || row.Time_Window === windowValue)
+          .filter((row) => lineValue === "ALL" || String(row.LINE_Alert_Sent) === lineValue)
+          .filter((row) => emailValue === "ALL" || String(row.Email_Alert_Sent) === emailValue)
+          .filter((row) => exitValue === "ALL" || String(row.Exit_Code) === exitValue)
+          .filter((row) => idValue === "" || String(row.Id).includes(idValue));
+      }
+
+      function sortRows(inputRows) {
+        const { key, direction } = sortState;
+        const multiplier = direction === "asc" ? 1 : -1;
+        return [...inputRows].sort((a, b) => {
+          const left = sortableValue(a, key);
+          const right = sortableValue(b, key);
+          if (typeof left === "number" && typeof right === "number") {
+            return (left - right) * multiplier;
+          }
+          return String(left).localeCompare(String(right)) * multiplier;
+        });
+      }
+
+      function sortableValue(row, key) {
+        if (key === "Priority") return priorityRank(row);
+        return row[key];
+      }
+
+      function priorityRank(row) {
+        if (isHighPriority(row)) return 3;
+        if (needsFollowUp(row)) return 2;
+        if (row.Occur_Count > 1 || row.Exit_Code !== 0) return 1;
+        return 0;
+      }
+
+      function updateExitFilter() {
+        const selected = elements.exitFilter.value;
+        const codes = [...new Set(rows.map((row) => row.Exit_Code))].sort((a, b) => a - b);
+        elements.exitFilter.innerHTML = '<option value="ALL">ทั้งหมด</option>';
+        for (const code of codes) {
+          const option = document.createElement("option");
+          option.value = String(code);
+          option.textContent = String(code);
+          elements.exitFilter.appendChild(option);
+        }
+        if ([...elements.exitFilter.options].some((option) => option.value === selected)) {
+          elements.exitFilter.value = selected;
+        }
+      }
+
+      function renderMetrics(filteredRows) {
+        const totalOccurrences = filteredRows.reduce((total, row) => total + row.Occur_Count, 0);
+        const openNotifications = filteredRows.filter(needsFollowUp).length;
+        const highPriority = filteredRows.filter(isHighPriority).length;
+        const lineSent = filteredRows.filter((row) => row.LINE_Alert_Sent).length;
+        const emailSent = filteredRows.filter((row) => row.Email_Alert_Sent).length;
+        const total = filteredRows.length || 1;
+        elements.metricRows.textContent = String(filteredRows.length);
+        elements.metricTotalOccurrences.textContent = String(totalOccurrences);
+        elements.metricOpenNotifications.textContent = String(openNotifications);
+        elements.metricHighPriority.textContent = String(highPriority);
+        elements.metricLineSent.textContent = String(lineSent);
+        elements.metricEmailSent.textContent = String(emailSent);
+        const lineRate = Math.round((lineSent / total) * 100);
+        const emailRate = Math.round((emailSent / total) * 100);
+        elements.lineMeter.value = lineRate;
+        elements.emailMeter.value = emailRate;
+        elements.lineRate.textContent = `${lineRate}%`;
+        elements.emailRate.textContent = `${emailRate}%`;
+      }
+
+      function needsFollowUp(row) {
+        return !row.LINE_Alert_Sent || !row.Email_Alert_Sent || row.Exit_Code !== 0;
+      }
+
+      function isHighPriority(row) {
+        return row.Occur_Count >= 5 || (row.Exit_Code !== 0 && (!row.LINE_Alert_Sent || !row.Email_Alert_Sent));
+      }
+
+      function priorityLabel(row) {
+        if (isHighPriority(row)) return "High / สูง";
+        if (needsFollowUp(row)) return "Follow up / ต้องตามต่อ";
+        if (row.Occur_Count > 1) return "Watch / เฝ้าดู";
+        return "Clear";
+      }
+
+      function actionText(row) {
+        const actions = [];
+        if (!row.LINE_Alert_Sent) actions.push("LINE ยังไม่ส่ง");
+        if (!row.Email_Alert_Sent) actions.push("Email ยังไม่ส่ง");
+        if (row.Exit_Code !== 0) actions.push(`Exit ${row.Exit_Code}`);
+        if (row.Occur_Count >= 5) actions.push("เกิดซ้ำสูง");
+        return actions.length ? actions.join(" | ") : "ไม่ต้อง follow up ตอนนี้";
+      }
+
+      function renderChart(filteredRows) {
+        const canvas = elements.windowChart;
+        const context = canvas.getContext("2d");
+        const scale = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.floor(rect.width * scale);
+        canvas.height = Math.floor(rect.height * scale);
+        context.scale(scale, scale);
+
+        const width = rect.width;
+        const height = rect.height;
+        const padding = { top: 34, right: 26, bottom: 50, left: 52 };
+        const values = ["AM_WINDOW", "PM_WINDOW"].map((windowName) => ({
+          label: windowName,
+          value: filteredRows
+            .filter((row) => row.Time_Window === windowName)
+            .reduce((total, row) => total + row.Occur_Count, 0),
+        }));
+        const maxValue = Math.max(...values.map((item) => item.value), 1);
+        const chartWidth = width - padding.left - padding.right;
+        const chartHeight = height - padding.top - padding.bottom;
+        const barWidth = Math.min(160, chartWidth / values.length - 42);
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = "#f7f9fc";
+        context.fillRect(0, 0, width, height);
+        context.strokeStyle = "#dce3ed";
+        context.lineWidth = 1;
+        for (let line = 0; line <= 3; line += 1) {
+          const y = padding.top + (chartHeight / 3) * line;
+          context.beginPath();
+          context.moveTo(padding.left, y);
+          context.lineTo(width - padding.right, y);
+          context.stroke();
+        }
+        values.forEach((item, index) => {
+          const slot = chartWidth / values.length;
+          const x = padding.left + slot * index + (slot - barWidth) / 2;
+          const barHeight = (item.value / maxValue) * chartHeight;
+          const y = padding.top + chartHeight - barHeight;
+          const gradient = context.createLinearGradient(0, y, 0, y + barHeight);
+          gradient.addColorStop(0, index === 0 ? "#3478bd" : "#2a918a");
+          gradient.addColorStop(1, index === 0 ? "#215f9e" : "#176d69");
+          context.fillStyle = gradient;
+          context.fillRect(x, y, barWidth, barHeight);
+          context.fillStyle = "#151b25";
+          context.font = "700 14px system-ui, sans-serif";
+          context.textAlign = "center";
+          context.fillText(String(item.value), x + barWidth / 2, y - 8);
+          context.fillStyle = "#647084";
+          context.font = "700 12px system-ui, sans-serif";
+          context.fillText(item.label, x + barWidth / 2, height - 18);
+        });
+        elements.chartCaption.textContent = `${filteredRows.length} rows ที่ filter อยู่`;
+      }
+
+      function booleanPill(value) {
+        const pill = document.createElement("span");
+        pill.className = `pill ${value}`;
+        pill.textContent = value ? "ส่งแล้ว" : "ยังไม่ส่ง";
+        return pill;
+      }
+
+      function exitPill(value) {
+        const pill = document.createElement("span");
+        pill.className = `pill ${value === 0 ? "true" : "error"}`;
+        pill.textContent = String(value);
+        return pill;
+      }
+
+      function priorityClass(row) {
+        if (isHighPriority(row)) return "priority-high";
+        if (needsFollowUp(row)) return "priority-follow-up";
+        if (row.Occur_Count > 1) return "priority-watch";
+        return "priority-clear";
+      }
+
+      function priorityPill(row) {
+        const pill = document.createElement("span");
+        pill.className = `pill ${priorityClass(row)}`;
+        pill.textContent = priorityLabel(row);
+        return pill;
+      }
+
+      function formatModified(value) {
+        if (!value) return "";
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return value;
+        return date.toLocaleString("en-GB", {
+          dateStyle: "medium",
+          timeStyle: "short",
+          timeZone: "Asia/Bangkok",
+        });
+      }
+
+      function renderTable(filteredRows) {
+        const sortedRows = sortRows(filteredRows);
+        elements.rowsBody.innerHTML = "";
+        elements.rowCountLabel.textContent = `${filteredRows.length} rows`;
+        if (sortedRows.length === 0) {
+          elements.rowsBody.appendChild(elements.emptyState.content.cloneNode(true));
+          return;
+        }
+        for (const row of sortedRows) {
+          const tr = document.createElement("tr");
+          const cells = [
+            row.Id,
+            priorityPill(row),
+            row.Occur_Count,
+            booleanPill(row.LINE_Alert_Sent),
+            booleanPill(row.Email_Alert_Sent),
+            exitPill(row.Exit_Code),
+            actionText(row),
+            row.Window_Date,
+            row.Time_Window,
+            formatModified(row.Modified),
+          ];
+          for (const cell of cells) {
+            const td = document.createElement("td");
+            if (cell instanceof HTMLElement) {
+              td.appendChild(cell);
+            } else {
+              td.textContent = String(cell);
+            }
+            tr.appendChild(td);
+          }
+          elements.rowsBody.appendChild(tr);
+        }
+      }
+
+      function renderActionQueue(filteredRows) {
+        const followUpRows = filteredRows.filter(needsFollowUp);
+        const actionRows = [...followUpRows]
+          .sort((a, b) => priorityRank(b) - priorityRank(a) || b.Occur_Count - a.Occur_Count)
+          .slice(0, 6);
+        elements.actionCountLabel.textContent = `${followUpRows.length} rows ต้อง follow up`;
+        elements.actionRows.innerHTML = "";
+        if (actionRows.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "action-empty";
+          empty.textContent = "ไม่มีรายการค้างแจ้งเตือนหรือ exit-code ที่ต้อง follow up ใน filter ตอนนี้";
+          elements.actionRows.appendChild(empty);
+          return;
+        }
+        for (const row of actionRows) {
+          const item = document.createElement("article");
+          item.className = "action-item";
+          item.innerHTML = `
+            <div>
+              <strong>Id ${row.Id}</strong>
+              <span>${actionText(row)}</span>
+            </div>
+            <div>
+              <span>${priorityLabel(row)}</span>
+              <strong>${row.Occur_Count}x</strong>
+            </div>
+          `;
+          elements.actionRows.appendChild(item);
+        }
+      }
+
+      function downloadCsv(filteredRows) {
+        const fields = ["Priority", "Action", ...SAFE_FIELDS];
+        const header = fields.join(",");
+        const body = filteredRows
+          .map((row) =>
+            fields.map((field) => {
+              const value = String(derivedExportValue(row, field) ?? "");
+              return /[",\n\r]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+            }).join(","),
+          )
+          .join("\n");
+        const blob = new Blob([`${header}\n${body}`], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        const dataset = getActiveDataset();
+        link.href = url;
+        link.download = `${dataset.key}-filtered-safe-alert-evidence.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function derivedExportValue(row, field) {
+        if (field === "Priority") return priorityLabel(row);
+        if (field === "Action") return actionText(row);
+        return row[field];
+      }
+
+      function buildSummary(filteredRows) {
+        const dataset = getActiveDataset();
+        const totalOccurrences = filteredRows.reduce((total, row) => total + row.Occur_Count, 0);
+        const openNotifications = filteredRows.filter(needsFollowUp).length;
+        const highPriority = filteredRows.filter(isHighPriority).length;
+        const lineMissing = filteredRows.filter((row) => !row.LINE_Alert_Sent).length;
+        const emailMissing = filteredRows.filter((row) => !row.Email_Alert_Sent).length;
+        const latestModified = filteredRows
+          .map((row) => new Date(row.Modified))
+          .filter((date) => !Number.isNaN(date.getTime()))
+          .sort((a, b) => b - a)[0];
+        return [
+          "System Error Alert Summary / สรุป Alert",
+          `Source: ${dataset.label} (${lastSourceLabel})`,
+          `Rows ที่ filter: ${filteredRows.length}`,
+          `จำนวนเกิดรวม: ${totalOccurrences}`,
+          `รายการค้าง follow up: ${openNotifications}`,
+          `Priority สูง: ${highPriority}`,
+          `LINE ยังไม่ส่ง: ${lineMissing}`,
+          `Email ยังไม่ส่ง: ${emailMissing}`,
+          `Modified ล่าสุด: ${latestModified ? formatModified(latestModified.toISOString()) : "Unknown"}`,
+        ].join("\n");
+      }
+
+      function downloadSummary(filteredRows) {
+        const blob = new Blob([`${buildSummary(filteredRows)}\n`], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        const dataset = getActiveDataset();
+        link.href = url;
+        link.download = `${dataset.key}-daily-alert-summary.txt`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function render() {
+        updateExitFilter();
+        const filteredRows = getFilteredRows();
+        renderMetrics(filteredRows);
+        renderChart(filteredRows);
+        renderActionQueue(filteredRows);
+        elements.summaryText.textContent = buildSummary(filteredRows);
+        renderTable(filteredRows);
+      }
+
+      elements.refreshData.addEventListener("click", () => loadRows().catch(showError));
+      elements.exportData.addEventListener("click", () => downloadCsv(getFilteredRows()));
+      elements.exportSummary.addEventListener("click", () => downloadSummary(getFilteredRows()));
+      [
+        elements.datasetSelect,
+        elements.windowFilter,
+        elements.lineFilter,
+        elements.emailFilter,
+        elements.exitFilter,
+        elements.idSearch,
+      ].forEach((element) =>
+        element.addEventListener("input", () => {
+          if (element === elements.datasetSelect) {
+            activeDatasetKey = elements.datasetSelect.value;
+            elements.exitFilter.value = "ALL";
+            elements.idSearch.value = "";
+            updateDatasetText();
+            loadRows().catch(showError);
+            return;
+          }
+          render();
+        }),
+      );
+
+      document.querySelectorAll("th[data-sort]").forEach((header) => {
+        header.addEventListener("click", () => {
+          const key = header.dataset.sort;
+          sortState = {
+            key,
+            direction: sortState.key === key && sortState.direction === "asc" ? "desc" : "asc",
+          };
+          render();
+        });
+      });
+
+      window.addEventListener("resize", render);
+      updateDatasetText();
+      loadRows().catch(showError);
+
+      function showError(error) {
+        elements.datasetStatus.textContent = error.message;
+        rows = [];
+        render();
+      }
+    </script>
+  </body>
+</html>

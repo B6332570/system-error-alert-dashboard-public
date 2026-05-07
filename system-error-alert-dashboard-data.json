@@ -1,0 +1,758 @@
+{
+  "generatedAt": "2026-05-07T04:14:03.737Z",
+  "source": "sharepoint_rest_snapshot",
+  "safeFields": [
+    "Id",
+    "Occur_Count",
+    "LINE_Alert_Sent",
+    "Email_Alert_Sent",
+    "Exit_Code",
+    "Window_Date",
+    "Time_Window",
+    "Modified"
+  ],
+  "datasets": {
+    "dxc": {
+      "label": "DXC",
+      "listTitle": "DXC_Error_Log",
+      "rows": [
+        {
+          "Id": 77,
+          "Occur_Count": 12,
+          "LINE_Alert_Sent": true,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-05-02T05:45:09Z"
+        },
+        {
+          "Id": 74,
+          "Occur_Count": 2,
+          "LINE_Alert_Sent": true,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-02T03:46:13Z"
+        },
+        {
+          "Id": 76,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-02T02:57:33Z"
+        },
+        {
+          "Id": 75,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-02",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-02T02:36:23Z"
+        },
+        {
+          "Id": 73,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T17:13:51Z"
+        },
+        {
+          "Id": 72,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T04:11:27Z"
+        },
+        {
+          "Id": 71,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T03:25:40Z"
+        },
+        {
+          "Id": 70,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T03:14:53Z"
+        },
+        {
+          "Id": 69,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T03:05:47Z"
+        },
+        {
+          "Id": 68,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T03:05:43Z"
+        },
+        {
+          "Id": 67,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T03:02:24Z"
+        },
+        {
+          "Id": 66,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T02:55:10Z"
+        },
+        {
+          "Id": 65,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-05-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T02:49:06Z"
+        },
+        {
+          "Id": 64,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:12:58Z"
+        },
+        {
+          "Id": 63,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:12:00Z"
+        },
+        {
+          "Id": 62,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:12:00Z"
+        },
+        {
+          "Id": 60,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:11:29Z"
+        },
+        {
+          "Id": 61,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:11:29Z"
+        },
+        {
+          "Id": 59,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:11:05Z"
+        },
+        {
+          "Id": 58,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:10:50Z"
+        },
+        {
+          "Id": 57,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:10:25Z"
+        },
+        {
+          "Id": 56,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:10:24Z"
+        },
+        {
+          "Id": 55,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:10:06Z"
+        },
+        {
+          "Id": 54,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:09:50Z"
+        },
+        {
+          "Id": 53,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:09:19Z"
+        },
+        {
+          "Id": 52,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:09:18Z"
+        },
+        {
+          "Id": 51,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:09:00Z"
+        },
+        {
+          "Id": 50,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:08:59Z"
+        },
+        {
+          "Id": 48,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:08:16Z"
+        },
+        {
+          "Id": 49,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:08:16Z"
+        },
+        {
+          "Id": 47,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:08:01Z"
+        },
+        {
+          "Id": 46,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:07:38Z"
+        },
+        {
+          "Id": 45,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:07:08Z"
+        },
+        {
+          "Id": 44,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:07:08Z"
+        },
+        {
+          "Id": 43,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:07:08Z"
+        },
+        {
+          "Id": 42,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:06:33Z"
+        },
+        {
+          "Id": 41,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T15:06:01Z"
+        },
+        {
+          "Id": 40,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-30",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-30T11:13:00Z"
+        },
+        {
+          "Id": 39,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 1,
+          "Window_Date": "2026-04-24",
+          "Time_Window": "PM_WINDOW",
+          "Modified": "2026-04-24T08:34:00Z"
+        }
+      ]
+    },
+    "onestaging": {
+      "label": "One Staging",
+      "listTitle": "OneCredit_Error_Log",
+      "rows": [
+        {
+          "Id": 55,
+          "Occur_Count": 0,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-05-04",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-03T19:08:23Z"
+        },
+        {
+          "Id": 54,
+          "Occur_Count": 0,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-05-03",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-02T19:32:23Z"
+        },
+        {
+          "Id": 53,
+          "Occur_Count": 0,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-05-03",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-02T19:07:55Z"
+        },
+        {
+          "Id": 52,
+          "Occur_Count": 0,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-05-02",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-02T02:31:28Z"
+        },
+        {
+          "Id": 51,
+          "Occur_Count": 0,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-05-02",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-05-01T19:08:38Z"
+        },
+        {
+          "Id": 50,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-27",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-26T19:08:34Z"
+        },
+        {
+          "Id": 49,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-26",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-25T19:09:00Z"
+        },
+        {
+          "Id": 48,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-21",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-20T19:28:44Z"
+        },
+        {
+          "Id": 47,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-20",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-19T19:08:25Z"
+        },
+        {
+          "Id": 46,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-19",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-18T19:07:52Z"
+        },
+        {
+          "Id": 45,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-16",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-15T19:08:27Z"
+        },
+        {
+          "Id": 43,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-15",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-14T19:08:52Z"
+        },
+        {
+          "Id": 44,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-15",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-14T19:08:52Z"
+        },
+        {
+          "Id": 42,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-14",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-13T19:45:25Z"
+        },
+        {
+          "Id": 41,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-14",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-13T19:35:14Z"
+        },
+        {
+          "Id": 40,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-14",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-13T19:07:58Z"
+        },
+        {
+          "Id": 39,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-13",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-12T19:07:53Z"
+        },
+        {
+          "Id": 38,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-12",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-12T01:48:53Z"
+        },
+        {
+          "Id": 36,
+          "Occur_Count": 2,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-12",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-12T01:48:02Z"
+        },
+        {
+          "Id": 37,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-12",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-12T01:34:36Z"
+        },
+        {
+          "Id": 35,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-12",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-12T01:02:13Z"
+        },
+        {
+          "Id": 34,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-09",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-08T22:07:36Z"
+        },
+        {
+          "Id": 33,
+          "Occur_Count": 2,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-09",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-08T19:44:25Z"
+        },
+        {
+          "Id": 32,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-09",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-08T19:25:53Z"
+        },
+        {
+          "Id": 31,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-08",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-07T22:02:44Z"
+        },
+        {
+          "Id": 30,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-07",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-06T19:08:22Z"
+        },
+        {
+          "Id": 29,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-06",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-05T19:08:19Z"
+        },
+        {
+          "Id": 28,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-05",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-04T19:08:34Z"
+        },
+        {
+          "Id": 26,
+          "Occur_Count": 2,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-03",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-02T19:41:21Z"
+        },
+        {
+          "Id": 27,
+          "Occur_Count": 2,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-03",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-04-02T19:39:23Z"
+        },
+        {
+          "Id": 25,
+          "Occur_Count": 2,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-03-31T22:09:39Z"
+        },
+        {
+          "Id": 23,
+          "Occur_Count": 2,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-03-31T19:46:45Z"
+        },
+        {
+          "Id": 24,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-04-01",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-03-31T19:44:59Z"
+        },
+        {
+          "Id": 22,
+          "Occur_Count": 1,
+          "LINE_Alert_Sent": false,
+          "Email_Alert_Sent": false,
+          "Exit_Code": 0,
+          "Window_Date": "2026-03-31",
+          "Time_Window": "AM_WINDOW",
+          "Modified": "2026-03-31T02:32:36Z"
+        }
+      ]
+    }
+  }
+}
